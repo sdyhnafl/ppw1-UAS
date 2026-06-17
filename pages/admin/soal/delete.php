@@ -19,3 +19,4 @@ if (mysqli_stmt_execute($stmt)) {
     header("Location: index.php?paket_id=$paket_id&error=Gagal+menghapus+soal");
 }
 exit;
+

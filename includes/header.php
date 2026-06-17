@@ -8,9 +8,10 @@ $current = basename($_SERVER['PHP_SELF']);
 $is_admin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
 $is_logged = isset($_SESSION['user_id']);
 
-// Hitung depth path untuk BASE_URL relatif
-$depth = substr_count(str_replace($_SERVER['DOCUMENT_ROOT'], '', __DIR__), '/');
-$base  = str_repeat('../', max(0, $depth - 1));
+// Gunakan $base yang sudah diset di masing-masing file, jika tidak ada set kosong
+if (!isset($base)) {
+    $base = '';
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">

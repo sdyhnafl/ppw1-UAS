@@ -32,3 +32,4 @@ if (mysqli_stmt_execute($stmt)) {
     header('Location: index.php?error=Gagal+menghapus+kategori');
 }
 exit;
+

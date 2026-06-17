@@ -21,8 +21,7 @@ $kategori = mysqli_fetch_all(
 );
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>

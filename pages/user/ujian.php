@@ -59,11 +59,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header("Location: hasil.php?id=$hasil_id"); exit;
 }
 
-require_once '../../includes/header.php';
+require_once '../../includes/user_header.php';
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-8">
 
@@ -219,4 +218,42 @@ document.addEventListener('DOMContentLoaded', function () {
     const pct  = Math.round(done / totalSoal * 100);
     document.getElementById('progress-bar').style.width  = pct + '%';
     document.getElementById('progress-text').textContent = done + ' / ' + totalSoal + ' terjawab';
-    document.getElementById('progress-pct').
+    document.getElementById('progress-pct').textContent = pct + '%';
+  }
+
+  // ---- Validasi Submit ----
+  document.getElementById('formUjian').addEventListener('submit', function (e) {
+    const done = Object.keys(answered).length;
+    if (done < totalSoal) {
+      document.getElementById('alert-incomplete').classList.remove('d-none');
+      if (!confirm('Masih ada soal yang belum dijawab. Yakin ingin mengumpulkan ujian?')) {
+        e.preventDefault();
+      }
+    }
+  });
+
+  // ---- Timer ----
+  const durasiMenit = <?= $paket['durasi_menit'] ? $paket['durasi_menit'] : 0 ?>;
+  if (durasiMenit > 0) {
+    let timeLeft = durasiMenit * 60;
+    const timerDisplay = document.getElementById('timer');
+    
+    const interval = setInterval(function() {
+      timeLeft--;
+      
+      const m = Math.floor(timeLeft / 60);
+      const s = Math.floor(timeLeft % 60);
+      timerDisplay.textContent = (m < 10 ? '0'+m : m) + ':' + (s < 10 ? '0'+s : s);
+      
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        alert('Waktu habis! Jawaban akan dikirim otomatis.');
+        document.getElementById('formUjian').submit();
+      }
+    }, 1000);
+  }
+});
+</script>
+
+<?php require_once '../../includes/user_footer.php'; ?>
+

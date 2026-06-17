@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $page_title = 'Hasil Ujian';
 $base = '../../../';
 require_once '../../../includes/config.php';
-require_once '../../../includes/header.php';
+require_once '../../../includes/admin_header.php';
 
 // Filter
 $filter_paket = (int)($_GET['paket_id'] ?? 0);
@@ -54,8 +54,7 @@ $lulus = mysqli_fetch_row(mysqli_query($conn,
 $tidak_lulus = $total_row - $lulus;
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -258,4 +257,5 @@ document.getElementById('searchUser').addEventListener('input', function () {
 });
 </script>
 
-<?php require_once '../../../includes/footer.php'; ?>
+<?php require_once '../../../includes/admin_footer.php'; ?>
+

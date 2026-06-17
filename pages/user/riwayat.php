@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'user') {
 $page_title = 'Riwayat Ujian';
 $base = '../../';
 require_once '../../includes/config.php';
-require_once '../../includes/header.php';
+require_once '../../includes/user_header.php';
 
 $user_id = $_SESSION['user_id'];
 
@@ -40,8 +40,7 @@ $pakets = mysqli_fetch_all(mysqli_query($conn,
      ORDER BY p.judul"), MYSQLI_ASSOC);
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -170,4 +169,5 @@ $pakets = mysqli_fetch_all(mysqli_query($conn,
 </div>
 </div>
 
-<?php require_once '../../includes/footer.php'; ?>
+<?php require_once '../../includes/user_footer.php'; ?>
+

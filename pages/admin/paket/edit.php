@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $page_title = 'Edit Paket Ujian';
 $base = '../../../';
 require_once '../../../includes/config.php';
-require_once '../../../includes/header.php';
+require_once '../../../includes/admin_header.php';
 
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 if (!$id) { header('Location: index.php'); exit; }
@@ -45,8 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-7">
 
@@ -141,4 +140,5 @@ document.getElementById('formEdit').addEventListener('submit', function(e) {
 });
 </script>
 
-<?php require_once '../../../includes/footer.php'; ?>
+<?php require_once '../../../includes/admin_footer.php'; ?>
+

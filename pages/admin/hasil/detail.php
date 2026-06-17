@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $page_title = 'Detail Hasil Ujian';
 $base = '../../../';
 require_once '../../../includes/config.php';
-require_once '../../../includes/header.php';
+require_once '../../../includes/admin_header.php';
 
 $id = (int)($_GET['id'] ?? 0);
 if (!$id) { header('Location: index.php'); exit; }
@@ -44,8 +44,7 @@ $color = $pct >= 75 ? 'var(--accent-dark)'
        : ($pct >= 50 ? 'var(--warning)' : 'var(--danger)');
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
 
   <div class="d-flex align-items-center gap-3 mb-4">
     <a href="index.php" class="btn btn-primary-glass btn-sm">
@@ -201,4 +200,5 @@ $color = $pct >= 75 ? 'var(--accent-dark)'
 </div>
 </div>
 
-<?php require_once '../../../includes/footer.php'; ?>
+<?php require_once '../../../includes/admin_footer.php'; ?>
+

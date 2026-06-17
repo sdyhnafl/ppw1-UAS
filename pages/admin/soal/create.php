@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $page_title = 'Tambah Soal';
 $base = '../../../';
 require_once '../../../includes/config.php';
-require_once '../../../includes/header.php';
+require_once '../../../includes/admin_header.php';
 
 $pakets = mysqli_fetch_all(mysqli_query($conn, "SELECT id, judul FROM paket_ujian ORDER BY judul"), MYSQLI_ASSOC);
 $error  = '';
@@ -50,8 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-8">
 
@@ -265,4 +264,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<?php require_once '../../../includes/footer.php'; ?>
+<?php require_once '../../../includes/admin_footer.php'; ?>
+

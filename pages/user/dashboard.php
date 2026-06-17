@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'user') {
 $page_title = 'Dashboard';
 $base = '../../';
 require_once '../../includes/config.php';
-require_once '../../includes/header.php';
+require_once '../../includes/user_header.php';
 
 $user_id = $_SESSION['user_id'];
 
@@ -46,8 +46,7 @@ $done_ids = [];
 while ($row = mysqli_fetch_row($done_res)) $done_ids[] = $row[0];
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
 
   <!-- Greeting -->
   <div class="clean-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3 fade-in">
@@ -196,6 +195,6 @@ while ($row = mysqli_fetch_row($done_res)) $done_ids[] = $row[0];
 
   </div>
 </div>
-</div>
 
-<?php require_once '../../includes/footer.php'; ?>
+<?php require_once '../../includes/user_footer.php'; ?>
+

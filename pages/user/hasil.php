@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'user') {
 $page_title = 'Hasil Ujian';
 $base = '../../';
 require_once '../../includes/config.php';
-require_once '../../includes/header.php';
+require_once '../../includes/user_header.php';
 
 $user_id  = $_SESSION['user_id'];
 $hasil_id = (int)($_GET['id'] ?? 0);
@@ -43,8 +43,7 @@ $color = $pct >= 75 ? 'var(--accent-dark)'
 $benar_count = count(array_filter($details, fn($d) => $d['adalah_benar']));
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-8">
 
@@ -209,4 +208,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<?php require_once '../../includes/footer.php'; ?>
+<?php require_once '../../includes/user_footer.php'; ?>
+

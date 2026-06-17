@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $page_title = 'Dashboard Admin';
 $base = '../../';
 require_once '../../includes/config.php';
-require_once '../../includes/header.php';
+require_once '../../includes/admin_header.php';
 
 // Statistik
 $total_paket    = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM paket_ujian"))[0];
@@ -23,8 +23,7 @@ $sql_recent = "SELECT h.*, u.nama AS nama_user, p.judul AS judul_paket
 $recent = mysqli_fetch_all(mysqli_query($conn, $sql_recent), MYSQLI_ASSOC);
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
 
   <!-- Page title -->
   <div class="d-flex justify-content-between align-items-center mb-4 fade-in">
@@ -159,6 +158,6 @@ $recent = mysqli_fetch_all(mysqli_query($conn, $sql_recent), MYSQLI_ASSOC);
 
   </div>
 </div>
-</div>
 
-<?php require_once '../../includes/footer.php'; ?>
+<?php require_once '../../includes/admin_footer.php'; ?>
+

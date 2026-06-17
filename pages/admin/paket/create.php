@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $page_title = 'Tambah Paket Ujian';
 $base = '../../../';
 require_once '../../../includes/config.php';
-require_once '../../../includes/header.php';
+require_once '../../../includes/admin_header.php';
 
 $kategoris = mysqli_fetch_all(mysqli_query($conn, "SELECT * FROM kategori ORDER BY nama"), MYSQLI_ASSOC);
 $error = '';
@@ -36,8 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="page-wrapper">
-<div class="container">
+<div class="container-fluid px-0">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-7">
 
@@ -137,4 +136,5 @@ document.getElementById('formCreate').addEventListener('submit', function(e) {
 });
 </script>
 
-<?php require_once '../../../includes/footer.php'; ?>
+<?php require_once '../../../includes/admin_footer.php'; ?>
+

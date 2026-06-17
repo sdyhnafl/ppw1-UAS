@@ -21,3 +21,4 @@ if (mysqli_stmt_execute($stmt)) {
     header('Location: index.php?error=Gagal+menyimpan+kategori');
 }
 exit;
+
